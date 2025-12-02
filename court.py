@@ -1,5 +1,7 @@
 from pico2d import load_image, get_canvas_width, get_canvas_height, clamp
 import common
+import game_world
+from ball import Ball
 
 class Court:
     def __init__(self):
@@ -9,6 +11,11 @@ class Court:
         # fiil here
         self.w = self.image.w
         self.h = self.image.h
+
+        balls = [Ball() for _ in range(100)]
+        for ball in balls:
+            game_world.add_object(ball, 1)
+            game_world.add_collision_pair('boy:ball', None, ball)
 
 
     def update(self):
